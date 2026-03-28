@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Theme tokens (light default, .dark override) ─────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --th-page: #f9fafb;
+  --th-surface: #f3f4f6;
+  --th-elevated: #ffffff;
+  --th-btn: #e5e7eb;
+  --th-btn-h: #d1d5db;
+  --th-text: #111827;
+  --th-text2: #4b5563;
+  --th-text3: #6b7280;
+  --th-border: #e5e7eb;
+}
+
+.dark {
+  --th-page: #030712;
+  --th-surface: #1f2937;
+  --th-elevated: #111827;
+  --th-btn: #374151;
+  --th-btn-h: #4b5563;
+  --th-text: #f3f4f6;
+  --th-text2: #d1d5db;
+  --th-text3: #6b7280;
+  --th-border: #374151;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-th-page: var(--th-page);
+  --color-th-surface: var(--th-surface);
+  --color-th-elevated: var(--th-elevated);
+  --color-th-btn: var(--th-btn);
+  --color-th-btn-h: var(--th-btn-h);
+  --color-th-text: var(--th-text);
+  --color-th-text2: var(--th-text2);
+  --color-th-text3: var(--th-text3);
+  --color-th-border: var(--th-border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--th-page);
+  color: var(--th-text);
+  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--th-btn);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--th-text3);
 }

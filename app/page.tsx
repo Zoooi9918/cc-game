@@ -1,65 +1,65 @@
-import Image from "next/image";
+'use client';
+
+import Link from "next/link";
+import { useI18n } from "@/lib/I18nContext";
+import type { TranslationKey } from "@/lib/translations";
+
+const games: { nameKey: TranslationKey; nameZh: string; path: string; icon: string; descKey: TranslationKey; gradient: string }[] = [
+  { nameKey: "chess", nameZh: "国际象棋", path: "/chess", icon: "♔", descKey: "chessDesc", gradient: "from-amber-600 to-amber-800" },
+  { nameKey: "xiangqi", nameZh: "象棋", path: "/xiangqi", icon: "🀄", descKey: "xiangqiDesc", gradient: "from-red-700 to-red-900" },
+  { nameKey: "shogi", nameZh: "将棋", path: "/shogi", icon: "☗", descKey: "shogiDesc", gradient: "from-yellow-700 to-yellow-900" },
+  { nameKey: "gomoku", nameZh: "五子棋", path: "/gomoku", icon: "⚫", descKey: "gomokuDesc", gradient: "from-gray-700 to-gray-900" },
+  { nameKey: "go", nameZh: "围棋", path: "/go", icon: "⚪", descKey: "goDesc", gradient: "from-emerald-700 to-emerald-900" },
+  { nameKey: "chineseCheckers", nameZh: "跳棋", path: "/chinese-checkers", icon: "🔴", descKey: "chineseCheckersDesc", gradient: "from-rose-600 to-rose-800" },
+  { nameKey: "morris", nameZh: "直棋", path: "/morris", icon: "⭕", descKey: "morrisDesc", gradient: "from-orange-700 to-orange-900" },
+  { nameKey: "jungle", nameZh: "斗兽棋", path: "/jungle", icon: "🦁", descKey: "jungleDesc", gradient: "from-green-700 to-green-900" },
+  { nameKey: "junqi", nameZh: "军棋", path: "/junqi", icon: "🎖️", descKey: "junqiDesc", gradient: "from-blue-700 to-blue-900" },
+  { nameKey: "fanorona", nameZh: "迂棋", path: "/fanorona", icon: "◆", descKey: "fanoronaDesc", gradient: "from-purple-700 to-purple-900" },
+];
 
 export default function Home() {
+  const { locale, t } = useI18n();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-[calc(100vh-56px)] flex flex-col items-center justify-center p-6">
+      <div className="text-center mb-10">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-3">
+          {t('homeTitle')}
+        </h1>
+        <p className="text-th-text3 text-lg max-w-md mx-auto">
+          {t('homeSubtitle')}
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl w-full">
+        {games.map((game) => (
+          <Link
+            key={game.path}
+            href={game.path}
+            className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${game.gradient} p-6 transition-all hover:scale-[1.02] hover:shadow-2xl active:scale-[0.98]`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
+            <div className="relative">
+              <div className="text-4xl mb-3">{game.icon}</div>
+              <h2 className="text-2xl font-bold text-white mb-1">
+                {locale === 'zh' ? game.nameZh : t(game.nameKey)}
+                <span className="ml-2 text-white/60 text-base font-normal">
+                  {locale === 'zh' ? t(game.nameKey) : game.nameZh}
+                </span>
+              </h2>
+              <p className="text-white/70 text-sm leading-relaxed">{t(game.descKey)}</p>
+              <div className="mt-4 inline-flex items-center gap-1 text-white/90 text-sm font-medium group-hover:gap-2 transition-all">
+                {t('playNow')} <span className="text-lg">→</span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="mt-12 text-center text-th-text3 text-sm">
+        <p>{t('localMultiplayer')}</p>
+        <p className="mt-1">{t('supportsUndo')}</p>
+      </div>
     </div>
   );
 }
